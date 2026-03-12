@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENGR 103: Public Speaking | Stanford University</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Stanford Identity Bar -->
+    <div class="stanford-bar">
+        <div class="container">
+            <a href="https://www.stanford.edu" class="stanford-logo" aria-label="Stanford University">
+                <span class="stanford-wordmark">Stanford University</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Course Header -->
+    <header class="course-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-text">
+                    <p class="header-dept">School of Engineering</p>
+                    <h1>ENGR 103: Public Speaking</h1>
+                    <p class="header-subtitle">From impromptu talks to carefully rehearsed formal professional presentations</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="container">
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-list" id="navList">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#student-info" class="nav-link" data-section="student-info">Student Info</a></li>
+                <li><a href="#staff" class="nav-link" data-section="staff">Staff</a></li>
+                <li><a href="#speeches" class="nav-link" data-section="speeches">Speeches</a></li>
+                <li><a href="#handouts" class="nav-link" data-section="handouts">Handouts</a></li>
+                <li><a href="#tutorials" class="nav-link" data-section="tutorials">Tutorials</a></li>
+                <li><a href="#final-info" class="nav-link" data-section="final-info">Final Info</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="home-grid">
+                    <div class="home-text">
+                        <h2>Welcome to ENGR 103</h2>
+                        <p class="lead">Priority to Engineering students. Introduction to speaking activities, from impromptu talks to carefully rehearsed formal professional presentations.</p>
+                        <p>How to organize and write speeches, analyze audiences, create and use visual aids, combat nervousness, and deliver informative and persuasive speeches effectively. Weekly class practice, rehearsals in one-on-one tutorials, videotaped feedback. Limited enrollment.</p>
+                        <div class="course-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Units</span>
+                                <span class="detail-value">3</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Quarter</span>
+                                <span class="detail-value">Autumn, Winter, Spring</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Enrollment</span>
+                                <span class="detail-value">Limited</span>
+                            </div>
+                        </div>
+                        <p class="credits">Course description excerpted from the <a href="https://bulletin.stanford.edu/" target="_blank" rel="noopener">Stanford Bulletin</a>.</p>
+                    </div>
+                    <div class="home-image">
+                        <div class="image-card">
+                            <div class="placeholder-img" aria-label="Martin Luther King Jr. speaking">
+                                <svg viewBox="0 0 200 133" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="200" height="133" fill="#e8e3db"/>
+                                    <text x="100" y="60" text-anchor="middle" fill="#8C1515" font-family="Source Serif 4" font-size="14" font-weight="600">"I Have a Dream"</text>
+                                    <text x="100" y="80" text-anchor="middle" fill="#53565a" font-family="Source Sans 3" font-size="11">Dr. Martin Luther King Jr.</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Info Section -->
+            <section id="student-info" class="section">
+                <h2>Student Information</h2>
+                <p class="section-desc">Please complete the form below to enroll in the course. All fields are required unless noted otherwise.</p>
+
+                <div class="form-steps">
+                    <div class="step-indicator">
+                        <div class="step active" id="step1-indicator">
+                            <span class="step-number">1</span>
+                            <span class="step-label">Personal Info</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" id="step2-indicator">
+                            <span class="step-number">2</span>
+                            <span class="step-label">Interests & Upload</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1 -->
+                <form id="infoForm1" class="card form-step active">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstname">First Name</label>
+                            <input type="text" id="firstname" name="firstname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastname">Last Name</label>
+                            <input type="text" id="lastname" name="lastname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="preferred">Preferred Name</label>
+                            <input type="text" id="preferred" name="preferred">
+                        </div>
+                        <div class="form-group">
+                            <label>Student Status</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="grug" value="Grad"> Graduate
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="grug" value="UG"> Undergraduate
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="field">Field of Study</label>
+                            <input type="text" id="field" name="field" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="year">Year in Program</label>
+                            <input type="text" id="year" name="year" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adviser">Adviser</label>
+                            <input type="text" id="adviser" name="adviser" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="language">Primary Language</label>
+                            <input type="text" id="language" name="language" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pronouns">Preferred Pronouns</label>
+                            <input type="text" id="pronouns" name="pronouns">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="favcourse">Favorite Course at Stanford (so far)</label>
+                            <input type="text" id="favcourse" name="favcourse" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="favteacher">Who taught your favorite course?</label>
+                            <input type="text" id="favteacher" name="favteacher" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="goToStep2()">Continue</button>
+                    </div>
+                </form>
+
+                <!-- Step 2 -->
+                <form id="infoForm2" class="card form-step" enctype="multipart/form-data" method="post">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>List 5 Interests</label>
+                            <div class="interests-grid">
+                                <input type="text" name="interest1" placeholder="Interest 1" required>
+                                <input type="text" name="interest2" placeholder="Interest 2" required>
+                                <input type="text" name="interest3" placeholder="Interest 3" required>
+                                <input type="text" name="interest4" placeholder="Interest 4" required>
+                                <input type="text" name="interest5" placeholder="Interest 5" required>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="gain">What do you hope to gain from this course?</label>
+                            <textarea id="gain" name="gain" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="photo">Upload a Recent Headshot</label>
+                            <div class="file-upload">
+                                <input type="file" id="photo" name="photo" accept="image/*">
+                                <span class="file-label">Choose file...</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="section">Section</label>
+                            <select id="section" name="section" required>
+                                <option value="">-- Select a Section --</option>
+                                <option value="1">T 8:30 - 11:20 AM</option>
+                                <option value="2">T 6:00 - 8:50 PM</option>
+                                <option value="3">TTh 6:00 - 7:20 PM</option>
+                                <option value="4">TTh 7:30 - 8:50 PM</option>
+                                <option value="5">W 11:30 AM - 2:20 PM</option>
+                                <option value="6">W 6:00 - 8:50 PM</option>
+                                <option value="7">Th 6:00 - 8:50 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="goToStep1()">Back</button>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Staff Section -->
+            <section id="staff" class="section">
+                <h2>Course Staff</h2>
+                <div class="staff-grid">
+                    <div class="staff-category">
+                        <h3>Course Coordinators</h3>
+                        <div class="staff-cards">
+                            <div class="staff-card">
+                                <div class="staff-avatar">MV</div>
+                                <div class="staff-details">
+                                    <h4>Matt Vassar</h4>
+                                    <p class="staff-role">Course Director</p>
+                                    <a href="mailto:mvassar@stanford.edu" class="staff-email">mvassar@stanford.edu</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="staff-category">
+                        <h3>Tutors</h3>
+                        <p class="section-desc">Tutors are available for one-on-one speech practice sessions. Sign up for tutorials on the <a href="#tutorials" onclick="showSection('tutorials')">Tutorials</a> tab.</p>
+                        <div class="staff-cards">
+                            <div class="staff-card">
+                                <div class="staff-avatar">T1</div>
+                                <div class="staff-details">
+                                    <h4>Tutor</h4>
+                                    <p class="staff-role">Speech Tutor</p>
+                                    <a href="mailto:tutor@stanford.edu" class="staff-email">Contact via email</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Speeches (Clips) Section -->
+            <section id="speeches" class="section">
+                <h2>Top American Speeches</h2>
+                <p class="section-desc">Listen to the top 5 American speeches of the 20th century, as determined by researchers at the University of Wisconsin-Madison and Texas A&M University.</p>
+                <div class="speeches-grid">
+                    <div class="speech-card" onclick="playClip('I Have a Dream', 'kingihaveadream.mp3', '16:28')">
+                        <span class="speech-rank">1</span>
+                        <div class="speech-info">
+                            <h4>I Have a Dream</h4>
+                            <p>Martin Luther King Jr.</p>
+                            <span class="speech-duration">16:28</span>
+                        </div>
+                        <button class="play-btn" aria-label="Play speech">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="speech-card" onclick="playClip('Inaugural Address', 'jfkinaugural.mp3', '13:58')">
+                        <span class="speech-rank">2</span>
+                        <div class="speech-info">
+                            <h4>Inaugural Address</h4>
+                            <p>John F. Kennedy</p>
+                            <span class="speech-duration">13:58</span>
+                        </div>
+                        <button class="play-btn" aria-label="Play speech">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="speech-card" onclick="playClip('First Inaugural Address', 'fdrfirstinaugural.mp3', '18:48')">
+                        <span class="speech-rank">3</span>
+                        <div class="speech-info">
+                            <h4>First Inaugural Address</h4>
+                            <p>Franklin D. Roosevelt</p>
+                            <span class="speech-duration">18:48</span>
+                        </div>
+                        <button class="play-btn" aria-label="Play speech">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="speech-card" onclick="playClip('War Message', 'fdrwarmessage.mp3', '6:33')">
+                        <span class="speech-rank">4</span>
+                        <div class="speech-info">
+                            <h4>War Message</h4>
+                            <p>Franklin D. Roosevelt</p>
+                            <span class="speech-duration">6:33</span>
+                        </div>
+                        <button class="play-btn" aria-label="Play speech">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="speech-card" onclick="playClip('Speech to the 1976 DNC', 'barbarajordan1976dnc.mp3', '21:15')">
+                        <span class="speech-rank">5</span>
+                        <div class="speech-info">
+                            <h4>Speech to the 1976 DNC</h4>
+                            <p>Barbara Jordan</p>
+                            <span class="speech-duration">21:15</span>
+                        </div>
+                        <button class="play-btn" aria-label="Play speech">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="speeches-links">
+                    <a href="https://www.americanrhetoric.com/top100speechesall.html" target="_blank" rel="noopener" class="btn btn-secondary">Top 100 Speeches of the Century</a>
+                </div>
+            </section>
+
+            <!-- Handouts Section -->
+            <section id="handouts" class="section">
+                <h2>Handouts & Materials</h2>
+                <p class="section-desc">Download lecture notes, assignments, and supplementary materials organized by week.</p>
+                <div class="handouts-grid">
+                    <div class="handout-week">
+                        <h3>Week 1</h3>
+                        <ul class="handout-list">
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Syllabus</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Delivery Lecture Notes</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Narrative Speech Assignment</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Syllabus Lecture Slides</a></li>
+                        </ul>
+                    </div>
+                    <div class="handout-week">
+                        <h3>Week 2</h3>
+                        <ul class="handout-list">
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Organization Lecture Notes</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Informative Speech Assignment</a></li>
+                        </ul>
+                    </div>
+                    <div class="handout-week">
+                        <h3>Week 3</h3>
+                        <ul class="handout-list">
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Group Work Lecture Notes</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Visual Aids Lecture Notes</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Visual Aids Lecture Slides</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Group VA Speech Assignment</a></li>
+                        </ul>
+                    </div>
+                    <div class="handout-week">
+                        <h3>Week 4</h3>
+                        <ul class="handout-list">
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Q&A Lecture Notes</a></li>
+                        </ul>
+                    </div>
+                    <div class="handout-week">
+                        <h3>Week 5</h3>
+                        <ul class="handout-list">
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Pitches Lecture Notes</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Pitch Assignment</a></li>
+                        </ul>
+                    </div>
+                    <div class="handout-week">
+                        <h3>Week 6</h3>
+                        <ul class="handout-list">
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Movement Lecture Notes</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Elevator Pitches</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Ethos, Pathos, Logos</a></li>
+                        </ul>
+                    </div>
+                    <div class="handout-week">
+                        <h3>Week 7</h3>
+                        <ul class="handout-list">
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Technical Info Lecture Notes</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Technical Info Lecture Slides</a></li>
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Technical Assignment</a></li>
+                        </ul>
+                    </div>
+                    <div class="handout-week">
+                        <h3>Week 9</h3>
+                        <ul class="handout-list">
+                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Final Assignment</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tutorials Section -->
+            <section id="tutorials" class="section">
+                <h2>Tutorial Sign-Up</h2>
+                <div class="tutorial-notice card">
+                    <div class="notice-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="#8C1515"/>
+                        </svg>
+                    </div>
+                    <div class="notice-content">
+                        <h4>Important</h4>
+                        <p>You must fill out your <a href="#student-info" onclick="showSection('student-info')">Student Info</a> sheet before signing up for a tutorial. Tutorials cannot be cancelled less than 24 hours in advance.</p>
+                    </div>
+                </div>
+                <div class="tutorial-table-wrapper">
+                    <table class="tutorial-table" id="tutorialTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Tutor</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Date">Mon, Week 2</td>
+                                <td data-label="Time">3:00 PM</td>
+                                <td data-label="Tutor">Available Tutor</td>
+                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Mon Week 2', '3:00 PM', 'Tutor')">Sign Up</button></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Date">Mon, Week 2</td>
+                                <td data-label="Time">4:00 PM</td>
+                                <td data-label="Tutor">Available Tutor</td>
+                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Mon Week 2', '4:00 PM', 'Tutor')">Sign Up</button></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Date">Tue, Week 2</td>
+                                <td data-label="Time">2:00 PM</td>
+                                <td data-label="Tutor">Available Tutor</td>
+                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Tue Week 2', '2:00 PM', 'Tutor')">Sign Up</button></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Date">Wed, Week 2</td>
+                                <td data-label="Time">10:00 AM</td>
+                                <td data-label="Tutor">Available Tutor</td>
+                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Wed Week 2', '10:00 AM', 'Tutor')">Sign Up</button></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Date">Thu, Week 2</td>
+                                <td data-label="Time">1:00 PM</td>
+                                <td data-label="Tutor">Available Tutor</td>
+                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Thu Week 2', '1:00 PM', 'Tutor')">Sign Up</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Final Info Section -->
+            <section id="final-info" class="section">
+                <h2>Final Presentation Info</h2>
+                <p class="section-desc">Submit your final speech title and invite guests to attend your presentation.</p>
+                <form id="finalInfoForm" class="card" method="post">
+                    <div class="form-group full-width">
+                        <label for="speechtitle">Speech Title</label>
+                        <input type="text" id="speechtitle" name="speechtitle" required>
+                    </div>
+                    <div class="guest-grid">
+                        <div class="form-group">
+                            <label for="guest1">Guest #1 <span class="required-tag">Required</span></label>
+                            <input type="text" id="guest1" name="guest1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guest2">Guest #2 <span class="required-tag">Required</span></label>
+                            <input type="text" id="guest2" name="guest2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guest3">Guest #3</label>
+                            <input type="text" id="guest3" name="guest3">
+                        </div>
+                        <div class="form-group">
+                            <label for="guest4">Guest #4</label>
+                            <input type="text" id="guest4" name="guest4">
+                        </div>
+                        <div class="form-group">
+                            <label for="guest5">Guest #5</label>
+                            <input type="text" id="guest5" name="guest5">
+                        </div>
+                        <div class="form-group">
+                            <label for="guest6">Guest #6</label>
+                            <input type="text" id="guest6" name="guest6">
+                        </div>
+                        <div class="form-group">
+                            <label for="guest7">Guest #7</label>
+                            <input type="text" id="guest7" name="guest7">
+                        </div>
+                        <div class="form-group">
+                            <label for="guest8">Guest #8</label>
+                            <input type="text" id="guest8" name="guest8">
+                        </div>
+                        <div class="form-group">
+                            <label for="guest9">Guest #9</label>
+                            <input type="text" id="guest9" name="guest9">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Final Info</button>
+                    </div>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="stanford-wordmark">Stanford University</span>
+                    <p>School of Engineering<br>Technical Communication Program</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://bulletin.stanford.edu/" target="_blank" rel="noopener">Stanford Bulletin</a></li>
+                        <li><a href="https://explorecourses.stanford.edu/" target="_blank" rel="noopener">Explore Courses</a></li>
+                        <li><a href="https://canvas.stanford.edu/" target="_blank" rel="noopener">Canvas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:mvassar@stanford.edu">Email Course Staff</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Stanford University. All rights reserved. | Site design inspired by the original E103 course website by Matt Vassar.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

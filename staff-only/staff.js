@@ -1,62 +1,30 @@
 /* =========================================
    ENGR 103 Staff Portal — Script
+   =========================================
+   UPDATE CGI_BASE to match the live CGI account.
    ========================================= */
+
+var CGI_BASE = 'https://cgi.stanford.edu/~class-engr103-1072/cgi-bin';
 
 document.addEventListener('DOMContentLoaded', function () {
     initNavigation();
     initEmailSection();
     handleHashNavigation();
+    loadTutorialSchedule();
 });
 
+/* ----- API ----- */
+
+function fetchJSON(url, options) {
+    return fetch(url, Object.assign({ credentials: 'include' }, options || {}))
+        .then(function (r) { return r.json(); });
+}
+
 /* ----- Grade Options ----- */
-var GRADES = ['', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F', 'NP', 'I'];
+var GRADES   = ['', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F', 'NP', 'I'];
 var SPEECHES = ['narrative', 'informative', 'groupva', 'pitch', 'technical', 'final'];
 
-/* Sample student data per section */
-var STUDENTS = {
-    '1': [
-        { name: 'Alice Chen', email: 'achen@stanford.edu' },
-        { name: 'Bob Martinez', email: 'bmartinez@stanford.edu' },
-        { name: 'Claire Dubois', email: 'cdubois@stanford.edu' },
-        { name: 'David Park', email: 'dpark@stanford.edu' },
-        { name: 'Elena Rossi', email: 'erossi@stanford.edu' }
-    ],
-    '2': [
-        { name: 'Fiona Wang', email: 'fwang@stanford.edu' },
-        { name: 'George Adams', email: 'gadams@stanford.edu' },
-        { name: 'Hannah Lee', email: 'hhannah@stanford.edu' },
-        { name: 'Isaac Nguyen', email: 'inguyen@stanford.edu' },
-        { name: 'Julia Fernandez', email: 'jfernandez@stanford.edu' }
-    ],
-    '3': [
-        { name: 'Kevin O\'Brien', email: 'kobrien@stanford.edu' },
-        { name: 'Lily Zhang', email: 'lzhang@stanford.edu' },
-        { name: 'Marco Silva', email: 'msilva@stanford.edu' },
-        { name: 'Nadia Petrov', email: 'npetrov@stanford.edu' }
-    ],
-    '4': [
-        { name: 'Omar Hassan', email: 'ohassan@stanford.edu' },
-        { name: 'Priya Sharma', email: 'psharma@stanford.edu' },
-        { name: 'Quinn Taylor', email: 'qtaylor@stanford.edu' },
-        { name: 'Rachel Kim', email: 'rkim@stanford.edu' }
-    ],
-    '5': [
-        { name: 'Samuel Johnson', email: 'sjohnson@stanford.edu' },
-        { name: 'Tanya Ivanova', email: 'tivanova@stanford.edu' },
-        { name: 'Umar Diallo', email: 'udiallo@stanford.edu' }
-    ],
-    '6': [
-        { name: 'Victoria Chang', email: 'vchang@stanford.edu' },
-        { name: 'William Brown', email: 'wbrown@stanford.edu' },
-        { name: 'Xin Li', email: 'xinli@stanford.edu' }
-    ],
-    '7': [
-        { name: 'Yuki Tanaka', email: 'ytanaka@stanford.edu' },
-        { name: 'Zara Ahmed', email: 'zahmed@stanford.edu' },
-        { name: 'James Kim', email: 'jkim@stanford.edu' },
-        { name: 'Maria Lopez', email: 'mlopez@stanford.edu' }
-    ]
-};
+var STUDENTS = {};
 
 var SECTION_NAMES = {
     '1': 'Section 1 — T 8:30-11:20 AM',
@@ -144,107 +112,186 @@ function createGradeSelect(studentIndex, speechIndex) {
 function loadStudentsForGrading() {
     var section = document.getElementById('gradeSection').value;
     var wrapper = document.getElementById('gradesTableWrapper');
-    var empty = document.getElementById('gradesEmpty');
-    var body = document.getElementById('gradesBody');
+    var empty   = document.getElementById('gradesEmpty');
+    var body    = document.getElementById('gradesBody');
 
-    if (!section) {
-        wrapper.style.display = 'none';
-        empty.style.display = 'block';
-        return;
-    }
+    if (!section) { wrapper.style.display = 'none'; empty.style.display = 'block'; return; }
 
+    body.innerHTML = '<tr><td colspan="7">Loading...</td></tr>';
+    wrapper.style.display = 'block';
+    empty.style.display   = 'none';
+
+    fetchJSON(CGI_BASE + '/get-students.pl?section=' + encodeURIComponent(section))
+        .then(function (data) {
+            var students = data.students || [];
+            STUDENTS[section] = students.map(function (s) {
+                return { name: (s.preferred || s.firstname) + ' ' + s.lastname, email: s.email, sunet: s.sunet };
+            });
+            renderGradesTable(section);
+        })
+        .catch(function () {
+            body.innerHTML = '<tr><td colspan="7">Error loading students.</td></tr>';
+        });
+}
+
+function renderGradesTable(section) {
+    var body     = document.getElementById('gradesBody');
     var students = STUDENTS[section] || [];
     body.innerHTML = '';
 
     students.forEach(function (student, idx) {
         var tr = document.createElement('tr');
-
-        // Name cell
         var nameCell = document.createElement('td');
-        nameCell.innerHTML = '<div class="student-name">' + student.name + '</div><div class="student-email">' + student.email + '</div>';
+        nameCell.innerHTML = '<div class="student-name">' + escapeHtml(student.name) +
+            '</div><div class="student-email">' + escapeHtml(student.email) + '</div>';
         tr.appendChild(nameCell);
-
-        // Grade cells
         for (var s = 0; s < SPEECHES.length; s++) {
             var td = document.createElement('td');
             td.appendChild(createGradeSelect(idx, s));
             tr.appendChild(td);
         }
-
         body.appendChild(tr);
     });
-
-    wrapper.style.display = 'block';
-    empty.style.display = 'none';
 }
 
 function saveAllGrades() {
-    var section = document.getElementById('gradeSection').value;
-    if (!section) {
-        alert('Please select a section first.');
-        return;
-    }
+    var section  = document.getElementById('gradeSection').value;
+    if (!section) { alert('Please select a section first.'); return; }
 
-    var selects = document.querySelectorAll('#gradesTable .grade-select');
+    var students = STUDENTS[section] || [];
+    var selects  = document.querySelectorAll('#gradesTable .grade-select');
+    var payload  = [];
     var gradeCount = 0;
-    selects.forEach(function (sel) {
-        if (sel.value) gradeCount++;
+
+    students.forEach(function (student, idx) {
+        var entry = { sunet: student.sunet };
+        SPEECHES.forEach(function (speech) {
+            var sel = document.querySelector('[data-student="' + idx + '"][data-speech="' + speech + '"]');
+            entry[speech] = sel ? sel.value : '';
+            if (entry[speech]) gradeCount++;
+        });
+        payload.push(entry);
     });
 
-    if (gradeCount === 0) {
-        alert('No grades to save. Please assign at least one grade.');
+    if (gradeCount === 0) { alert('No grades to save.'); return; }
+
+    if (!confirm('Save ' + gradeCount + ' grade(s) for ' + SECTION_NAMES[section] + '?')) return;
+
+    var formData = new FormData();
+    formData.append('POSTDATA', JSON.stringify(payload));
+
+    fetchJSON(CGI_BASE + '/save-grades.pl', { method: 'POST', body: formData })
+        .then(function (data) {
+            if (data.success) { alert('Grades saved successfully!'); }
+            else { alert('Error: ' + (data.error || 'Could not save grades.')); }
+        })
+        .catch(function () { alert('Error: Could not reach the server.'); });
+}
+
+/* ----- Tutorial Schedule (live view) ----- */
+function loadTutorialSchedule() {
+    fetchJSON(CGI_BASE + '/get-tutorials.pl')
+        .then(function (data) { renderSchedule(data.tutorials || []); })
+        .catch(function () {
+            var el = document.getElementById('scheduleCards');
+            if (el) el.innerHTML = '<p>Unable to load tutorial schedule.</p>';
+        });
+}
+
+function renderSchedule(tutorials) {
+    var container = document.getElementById('scheduleCards');
+    if (!container) return;
+
+    if (!tutorials.length) {
+        container.innerHTML = '<p class="section-desc">No tutorial slots have been set yet.</p>';
         return;
     }
 
-    if (confirm('Save ' + gradeCount + ' grade(s) for ' + SECTION_NAMES[section] + '?')) {
-        alert('Grades saved successfully!');
-    }
+    var byDay = {};
+    var DAY_ORDER = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    tutorials.forEach(function (t) {
+        var d = new Date(t.date + 'T12:00:00');
+        var dayName = d.toLocaleDateString('en-US', { weekday: 'long' });
+        if (!byDay[dayName]) byDay[dayName] = [];
+        byDay[dayName].push(t);
+    });
+
+    container.innerHTML = DAY_ORDER.filter(function (d) { return byDay[d]; }).map(function (day) {
+        var slots = byDay[day].map(function (t) {
+            var h = parseInt(t.time.split(':')[0]), m = t.time.split(':')[1];
+            var ampm = h >= 12 ? 'PM' : 'AM';
+            if (h > 12) h -= 12; if (h === 0) h = 12;
+            var timeStr  = h + ':' + m + ' ' + ampm;
+            var student  = t.studentSunet || '';
+            var statusCls = student ? 'status-confirmed' : 'status-open';
+            var statusLbl = student ? 'Confirmed' : 'Available';
+            return '<div class="slot-card' + (student ? '' : ' slot-open') + '">' +
+                '<div class="slot-time"><span class="time-main">' + timeStr + '</span>' +
+                    (t.location ? '<span class="time-duration">' + escapeHtml(t.location) + '</span>' : '') +
+                '</div>' +
+                '<div class="slot-info"><span class="slot-student' + (student ? '' : ' empty') + '">' +
+                    (student ? escapeHtml(student) : 'Open Slot') + '</span>' +
+                    '<span class="slot-speech">Week ' + t.week + '</span>' +
+                '</div>' +
+                '<span class="slot-status ' + statusCls + '">' + statusLbl + '</span>' +
+            '</div>';
+        }).join('');
+        return '<div class="schedule-day"><h3>' + day + '</h3><div class="slot-list">' + slots + '</div></div>';
+    }).join('');
 }
 
 /* ----- Set Tutorials ----- */
 function addTutorialBlock() {
-    var day = document.getElementById('tutorialDay').value;
-    var start = document.getElementById('tutorialStart').value;
-    var end = document.getElementById('tutorialEnd').value;
+    var day      = document.getElementById('tutorialDay').value;
+    var start    = document.getElementById('tutorialStart').value;
+    var end      = document.getElementById('tutorialEnd').value;
     var duration = document.getElementById('tutorialDuration').value;
     var location = document.getElementById('tutorialLocation').value.trim();
+    var week     = document.getElementById('tutorialWeek') ? document.getElementById('tutorialWeek').value : '1';
+    var date     = document.getElementById('tutorialDate') ? document.getElementById('tutorialDate').value : '';
 
-    if (!start || !end) {
-        alert('Please set both a start and end time.');
-        return;
-    }
+    if (!start || !end) { alert('Please set both a start and end time.'); return; }
+    if (start >= end)   { alert('End time must be after start time.'); return; }
+    if (!location)      { alert('Please enter a location.'); return; }
+    if (!date)          { alert('Please enter a date (YYYY-MM-DD).'); return; }
 
-    if (start >= end) {
-        alert('End time must be after start time.');
-        return;
-    }
-
-    if (!location) {
-        alert('Please enter a location.');
-        return;
-    }
-
-    // Calculate slots
-    var startMin = timeToMinutes(start);
-    var endMin = timeToMinutes(end);
-    var dur = parseInt(duration);
+    var startMin  = timeToMinutes(start);
+    var endMin    = timeToMinutes(end);
+    var dur       = parseInt(duration);
     var slotCount = Math.floor((endMin - startMin) / dur);
+    if (slotCount < 1) { alert('Time range too short for even one ' + duration + '-minute slot.'); return; }
 
-    if (slotCount < 1) {
-        alert('The time range is too short for even one slot at ' + duration + ' minutes.');
-        return;
-    }
+    var formData = new FormData();
+    formData.append('week',     week);
+    formData.append('date',     date);
+    formData.append('start',    start);
+    formData.append('end',      end);
+    formData.append('duration', duration);
+    formData.append('location', location);
 
-    var startFormatted = formatTime(start);
-    var endFormatted = formatTime(end);
+    fetchJSON(CGI_BASE + '/set-tutorials.pl', { method: 'POST', body: formData })
+        .then(function (data) {
+            if (data.success) {
+                var startFmt = formatTime(start), endFmt = formatTime(end);
+                alert('Added ' + data.added + ' tutorial slots on ' + day + ' from ' + startFmt + ' to ' + endFmt + '.');
+                loadTutorialSchedule();
+                addBlockToUI(day, start, end, duration, location, data.added, date);
+            } else {
+                alert('Error: ' + (data.error || 'Could not add slots.'));
+            }
+        })
+        .catch(function () { alert('Error: Could not reach the server.'); });
+}
 
+function addBlockToUI(day, start, end, duration, location, slotCount, date) {
     var container = document.getElementById('currentSlots');
     var block = document.createElement('div');
     block.className = 'slot-block';
+    block.dataset.blockId = 'block:' + date;
     block.innerHTML =
         '<div class="slot-block-info">' +
             '<strong>' + day + '</strong>' +
-            '<span>' + startFormatted + ' - ' + endFormatted + '</span>' +
+            '<span>' + formatTime(start) + ' - ' + formatTime(end) + '</span>' +
             '<span class="slot-meta">' + duration + ' min slots &middot; ' + escapeHtml(location) + '</span>' +
         '</div>' +
         '<div class="slot-block-details">' +
@@ -252,17 +299,28 @@ function addTutorialBlock() {
             '<span class="slot-filled">0 filled</span>' +
         '</div>' +
         '<button class="btn btn-small btn-danger" onclick="removeTutorialBlock(this)">Remove</button>';
-
     container.appendChild(block);
-    alert('Added ' + slotCount + ' tutorial slots on ' + day + ' from ' + startFormatted + ' to ' + endFormatted + '.');
 }
 
 function removeTutorialBlock(btn) {
-    var block = btn.closest('.slot-block');
-    var dayName = block.querySelector('strong').textContent;
-    var timeRange = block.querySelector('.slot-block-info span').textContent;
+    var block    = btn.closest('.slot-block');
+    var dayName  = block.querySelector('strong').textContent;
+    var timeRange= block.querySelector('.slot-block-info span').textContent;
+    var blockId  = block.dataset.blockId || '';
 
-    if (confirm('Remove tutorial block: ' + dayName + ' ' + timeRange + '?')) {
+    if (!confirm('Remove tutorial block: ' + dayName + ' ' + timeRange + '?')) return;
+
+    if (blockId) {
+        var formData = new FormData();
+        formData.append('action',  'remove');
+        formData.append('blockId', blockId);
+        fetchJSON(CGI_BASE + '/set-tutorials.pl', { method: 'POST', body: formData })
+            .then(function (data) {
+                if (data.success) { block.remove(); loadTutorialSchedule(); }
+                else { alert('Error: ' + (data.error || 'Could not remove block.')); }
+            })
+            .catch(function () { alert('Error: Could not reach the server.'); });
+    } else {
         block.remove();
     }
 }
@@ -341,27 +399,32 @@ function sendEmail(e) {
 
     var section = document.getElementById('emailSection').value;
     var subject = document.getElementById('emailSubject').value.trim();
-    var body = document.getElementById('emailBody').value.trim();
+    var body    = document.getElementById('emailBody').value.trim();
+    var copyMe  = document.getElementById('emailCopyMe').checked ? '1' : '';
 
     if (!section) { alert('Please select a section.'); return; }
     if (!subject) { alert('Please enter a subject.'); return; }
-    if (!body) { alert('Please enter a message.'); return; }
+    if (!body)    { alert('Please enter a message.'); return; }
 
     closePreview();
 
-    var count;
-    if (section === 'all') {
-        count = 0;
-        Object.keys(STUDENTS).forEach(function (k) { count += STUDENTS[k].length; });
-    } else {
-        count = (STUDENTS[section] || []).length;
-    }
+    var formData = new FormData();
+    formData.append('section', section);
+    formData.append('subject', subject);
+    formData.append('body',    body);
+    formData.append('copyMe',  copyMe);
 
-    if (confirm('Send email "' + subject + '" to ' + count + ' student(s)?')) {
-        alert('Email sent successfully to ' + count + ' student(s)!');
-        document.getElementById('emailSubject').value = '';
-        document.getElementById('emailBody').value = '';
-    }
+    fetchJSON(CGI_BASE + '/send-email.pl', { method: 'POST', body: formData })
+        .then(function (data) {
+            if (data.success) {
+                alert('Email sent successfully to ' + data.sent + ' recipient(s)!');
+                document.getElementById('emailSubject').value = '';
+                document.getElementById('emailBody').value    = '';
+            } else {
+                alert('Error: ' + (data.error || 'Could not send email.'));
+            }
+        })
+        .catch(function () { alert('Error: Could not reach the server.'); });
 }
 
 /* ----- Util ----- */

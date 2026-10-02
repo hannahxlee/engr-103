@@ -228,31 +228,17 @@
                 <h2>Course Staff</h2>
                 <div class="staff-grid">
                     <div class="staff-category">
-                        <h3>Course Coordinators</h3>
-                        <div class="staff-cards">
-                            <div class="staff-card">
-                                <div class="staff-avatar">MV</div>
-                                <div class="staff-details">
-                                    <h4>Matt Vassar</h4>
-                                    <p class="staff-role">Course Director</p>
-                                    <a href="mailto:mvassar@stanford.edu" class="staff-email">mvassar@stanford.edu</a>
-                                </div>
-                            </div>
-                        </div>
+                        <h3>Course Directors</h3>
+                        <div class="staff-cards" id="directorCards"><p class="section-desc">Loading...</p></div>
                     </div>
                     <div class="staff-category">
                         <h3>Tutors</h3>
                         <p class="section-desc">Tutors are available for one-on-one speech practice sessions. Sign up for tutorials on the <a href="#tutorials" onclick="showSection('tutorials')">Tutorials</a> tab.</p>
-                        <div class="staff-cards">
-                            <div class="staff-card">
-                                <div class="staff-avatar">T1</div>
-                                <div class="staff-details">
-                                    <h4>Tutor</h4>
-                                    <p class="staff-role">Speech Tutor</p>
-                                    <a href="mailto:tutor@stanford.edu" class="staff-email">Contact via email</a>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="staff-cards" id="tutorCards"><p class="section-desc">Loading...</p></div>
+                    </div>
+                    <div class="staff-category" id="internSection" style="display:none;">
+                        <h3>Interns</h3>
+                        <div class="staff-cards" id="internCards"></div>
                     </div>
                 </div>
             </section>
@@ -341,61 +327,54 @@
                     <div class="handout-week">
                         <h3>Week 1</h3>
                         <ul class="handout-list">
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Syllabus</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Delivery Lecture Notes</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Narrative Speech Assignment</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Syllabus Lecture Slides</a></li>
+                            <li><a href="handouts/Week%201%20-%201%20-%20Syllabus.pdf" class="handout-link" target="_blank"><span class="handout-icon">PDF</span> Syllabus</a></li>
+                            <li><a href="handouts/Week%201%20-%209%20Delivery%20Lecture%20Notes.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Delivery Lecture Notes</a></li>
+                            <li><a href="handouts/Week%201%20-%206%20Speech%20Assignment%20Packet.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Narrative Speech Assignment</a></li>
                         </ul>
                     </div>
                     <div class="handout-week">
                         <h3>Week 2</h3>
                         <ul class="handout-list">
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Organization Lecture Notes</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Informative Speech Assignment</a></li>
+                            <li><a href="handouts/Week%202%20-%203%20Organization%20Lecture.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Organization Lecture Notes</a></li>
+                            <li><a href="handouts/Week%202%20-%206%20Informative%20Speech%20Assignment.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Informative Speech Assignment</a></li>
                         </ul>
                     </div>
                     <div class="handout-week">
                         <h3>Week 3</h3>
                         <ul class="handout-list">
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Group Work Lecture Notes</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Visual Aids Lecture Notes</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Visual Aids Lecture Slides</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Group VA Speech Assignment</a></li>
+                            <li><a href="handouts/Week%203%20-%20VA%20Lecture%20Notes.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Visual Aids Lecture Notes</a></li>
+                            <li><a href="handouts/Week%203%20-%203%20Visual%20Aids%20Speech%20Lecture%20Notes.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Visual Aids Speech Lecture Notes</a></li>
+                            <li><a href="handouts/Week%203%20-%20F08%20VA%20Presentation%20Thu.ppt" class="handout-link" target="_blank"><span class="handout-icon">PPT</span> Visual Aids Lecture Slides</a></li>
+                            <li><a href="handouts/Week%203%20-%207%20Group%20VA%20Speech%20Assignment.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Group VA Speech Assignment</a></li>
                         </ul>
                     </div>
                     <div class="handout-week">
                         <h3>Week 4</h3>
                         <ul class="handout-list">
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Q&A Lecture Notes</a></li>
+                            <li><a href="handouts/Week%204%20-%203%20Energy%20and%20Movement.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Energy and Movement</a></li>
+                            <li><a href="handouts/Week%204%20-%204%20Movement.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Movement</a></li>
+                            <li><a href="handouts/Week%204%20-%205%20Eye%20Contact.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Eye Contact</a></li>
+                            <li><a href="handouts/Week%204%20-%206%20Gestures.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Gestures</a></li>
                         </ul>
                     </div>
                     <div class="handout-week">
                         <h3>Week 5</h3>
                         <ul class="handout-list">
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Pitches Lecture Notes</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Pitch Assignment</a></li>
-                        </ul>
-                    </div>
-                    <div class="handout-week">
-                        <h3>Week 6</h3>
-                        <ul class="handout-list">
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Movement Lecture Notes</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Elevator Pitches</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Ethos, Pathos, Logos</a></li>
+                            <li><a href="handouts/Week%205%20-%203%20Persuasion%20Speech%20Lecture%20Notes.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Persuasion Lecture Notes</a></li>
+                            <li><a href="handouts/Week%205%20-%206%20Persuasive%20Assignment.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Persuasive Assignment</a></li>
                         </ul>
                     </div>
                     <div class="handout-week">
                         <h3>Week 7</h3>
                         <ul class="handout-list">
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Technical Info Lecture Notes</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Technical Info Lecture Slides</a></li>
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Technical Assignment</a></li>
+                            <li><a href="handouts/Week%207%20-%206%20Professional%20Assignment.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Professional Assignment</a></li>
                         </ul>
                     </div>
                     <div class="handout-week">
-                        <h3>Week 9</h3>
+                        <h3>Week 8</h3>
                         <ul class="handout-list">
-                            <li><a href="#" class="handout-link"><span class="handout-icon">PDF</span> Final Assignment</a></li>
+                            <li><a href="handouts/Week%208%20-%205%20Final%20Assignment.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Final Assignment</a></li>
+                            <li><a href="handouts/Week%208%20-%206%20Judge%20Invitation.doc" class="handout-link" target="_blank"><span class="handout-icon">DOC</span> Judge Invitation</a></li>
                         </ul>
                     </div>
                 </div>
@@ -425,37 +404,8 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td data-label="Date">Mon, Week 2</td>
-                                <td data-label="Time">3:00 PM</td>
-                                <td data-label="Tutor">Available Tutor</td>
-                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Mon Week 2', '3:00 PM', 'Tutor')">Sign Up</button></td>
-                            </tr>
-                            <tr>
-                                <td data-label="Date">Mon, Week 2</td>
-                                <td data-label="Time">4:00 PM</td>
-                                <td data-label="Tutor">Available Tutor</td>
-                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Mon Week 2', '4:00 PM', 'Tutor')">Sign Up</button></td>
-                            </tr>
-                            <tr>
-                                <td data-label="Date">Tue, Week 2</td>
-                                <td data-label="Time">2:00 PM</td>
-                                <td data-label="Tutor">Available Tutor</td>
-                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Tue Week 2', '2:00 PM', 'Tutor')">Sign Up</button></td>
-                            </tr>
-                            <tr>
-                                <td data-label="Date">Wed, Week 2</td>
-                                <td data-label="Time">10:00 AM</td>
-                                <td data-label="Tutor">Available Tutor</td>
-                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Wed Week 2', '10:00 AM', 'Tutor')">Sign Up</button></td>
-                            </tr>
-                            <tr>
-                                <td data-label="Date">Thu, Week 2</td>
-                                <td data-label="Time">1:00 PM</td>
-                                <td data-label="Tutor">Available Tutor</td>
-                                <td data-label="Action"><button class="btn btn-small btn-primary" onclick="signupTutorial('Thu Week 2', '1:00 PM', 'Tutor')">Sign Up</button></td>
-                            </tr>
+                        <tbody id="tutorialBody">
+                            <tr><td colspan="4" class="section-desc">Loading tutorial slots...</td></tr>
                         </tbody>
                     </table>
                 </div>

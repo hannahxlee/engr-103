@@ -1,0 +1,7 @@
+# Sensitive student data — never commit these
+cgi-bin/data/students.txt
+cgi-bin/data/grades.txt
+cgi-bin/data/final-info.txt
+
+# Student photo uploads
+WWW/images/students/

@@ -1,0 +1,3 @@
+AuthType WebAuth
+require valid-user
+WebAuthExtraRedirect on

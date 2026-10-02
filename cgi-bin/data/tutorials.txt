@@ -1,0 +1,3 @@
+# ENGR 103 Tutorial Slots
+# Format: id;week;date;time;tutor_sunet;student_sunet;location
+# date: YYYY-MM-DD, time: HH:MM (24-hour), student_sunet: empty if available

@@ -1,0 +1,4 @@
+# ENGR 103 Staff Data
+# Format: firstname;lastname;role;sunet;email_domain
+# role: director, cc (course coordinator), tutor, intern
+Matt;Vassar;director;mvassar;stanford.edu
